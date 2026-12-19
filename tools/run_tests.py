@@ -19,7 +19,7 @@ def run(path):
 def main(only=None):
     bad = 0
     for path in sorted(pathlib.Path("episodes").glob("*/*/*")):
-        if path.suffix not in RUNNERS or (only and path.suffix not in only):
+        if path.suffix not in RUNNERS or path.name.startswith("_") or (only and path.suffix not in only):
             continue
         code, out = run(path)
         exp_file = path.with_suffix(".expected")
