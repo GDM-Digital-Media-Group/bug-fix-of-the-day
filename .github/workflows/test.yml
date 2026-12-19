@@ -1,0 +1,24 @@
+name: Test the examples
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  python-js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: python3 tools/run_tests.py .py .js
+  cfml-lucee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: Ortus-Solutions/setup-commandbox@v2.0.1
+      - run: box version
+      - run: python3 tools/run_tests.py .cfm
