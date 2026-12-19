@@ -12,6 +12,7 @@ version. A test run checks every file on each change.
 | # | Fix | Folder |
 |---|---|---|
 | 5 | List Index Out of Range? Here's the Real Fix | [episode-0005-list-index-out-of-range](episodes/episode-0005-list-index-out-of-range) |
+| 6 | SyntaxError: Unexpected token < in JSON? Here's the Real Fix | [episode-0006-unexpected-token-in-json](episodes/episode-0006-unexpected-token-in-json) |
 
 ## Run the tests
 
